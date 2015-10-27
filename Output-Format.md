@@ -2,7 +2,7 @@
 
 ## Basic Idea ##
 
-The jets are described by a lot of parameters, the one that gives the target value is called "flavor". The text files are formatted as:
+The jets are described by a lot of parameters, the one that gives the target value is called "flavor". The text files are formatted with one line per jet. The comma separated list is as follows:
 
 ```
 jet_pt, jet_eta, flavor, <14 comma separated discriminants>, [{primary_track}, {primary_track}, ...], [{vertex}, {vertex}, ...]
