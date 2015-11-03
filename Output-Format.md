@@ -5,7 +5,7 @@
 The jets are described by a lot of parameters, the one that gives the target value is called "flavor". The text files are formatted with one line per jet. The comma separated list is as follows:
 
 ```
-jet_pt, jet_eta, flavor, <14 comma separated discriminants>, [{primary_track}, {primary_track}, ...], [{vertex}, {vertex}, ...]
+jet_pt, jet_eta, flavor, <14 comma separated discriminants>, [{primary_track}, {primary_track}, ...], [{secondary_track}, {secondary_track}, ...]
 ```
 
 The first three are of general interest, the `<14 comma separated discriminants>` are "high-level" variables, and the following (variable length) lists are "medium-level" variables.
@@ -37,7 +37,7 @@ vertex_significance, n_secondary_vertices, n_secondary_vertex_tracks, delta_r_ve
 The medium-level variables are organized as
 
 ```
-[{primary_track_1}, {primary_track_2}, ...], [{vertex_1}, {vertex_2}, ...]
+[{primary_track_1}, {primary_track_2}, ...], [{secondary_track_1}, {secondary_track_2}, ...]
 ```
 
 where `{primary_track}` groups are organized as
@@ -46,14 +46,17 @@ where `{primary_track}` groups are organized as
 d0, z0, d0_uncertainty, z0_uncertainty, pt, delta_phi_jet, delta_eta_jet, weight
 ```
 
-and the `{vertex}` groups are organized as
+and the `{secondary_track}` groups are organized as
 
 ```
-mass, displacement, delta_eta_jet, delta_phi_jet, displacement_significance, [{associated_track_1}, {associated_track_2}, ...]
+{{track_variables}, {vertex_variables}}
 ```
 
-The variables in `{associated_track}` groups are the same as primary_track.
+The track variables are identical to those in the `primary_track` groups. Vertex variables are taken from the vertex that the track is associated to, and can therefore be identical for several tracks. The variables are as follows:
 
+```
+mass, displacement, delta_eta_jet, delta_phi_jet, displacement_significance
+```
 
 # Much more information about the variables #
 
