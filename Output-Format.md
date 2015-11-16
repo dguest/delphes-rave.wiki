@@ -54,13 +54,14 @@ where `{primary_track}` and `{secondary_track}` groups are organized
 as
 
 ```
-d0, z0, d0_uncertainty, z0_uncertainty, pt, delta_phi_jet, delta_eta_jet, weight
+{{track_variables}, {vertex_variables}}
 ```
 
 The track variables are given by
 
 ```
-{{track_variables}, {vertex_variables}}
+d0, z0, d0_uncertainty, z0_uncertainty, pt, delta_phi_jet,
+delta_eta_jet, weight
 ```
 
 Vertex variables are taken from the vertex that the track is
