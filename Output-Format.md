@@ -73,6 +73,11 @@ mass, displacement, delta_eta_jet, delta_phi_jet,
 displacement_significance
 ```
 
+In the case of primary vertex tracks, the `mass` is calculated only using
+only tracks in the jet. Both `displacement` and `displacement_significance`
+are set to zero, and the `delta_*_jet` variables are set to NaN, since
+the angular separation between the jet axis and the jet origin is undefined.
+
 # Much more information about the variables #
 
 #### Jet Properties ####
