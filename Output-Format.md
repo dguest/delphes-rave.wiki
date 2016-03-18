@@ -109,17 +109,9 @@ with one output node each for flavors equal to 0, 4, 5, and 15,
 though, since ATLAS would really like a jet tagger that can separate
 all the flavors of jets.
 
-#### Low-level Variables ####
+#### Medium and Low Level Variables ####
 
-working on this…
-
-
-#### Medium Level Variables ####
-
-There are basically two medium level variables: tracks and
-vertices. Each vertex also contains a list of associated tracks, and
-there's a collection of "primary vertex tracks" (those not associated
-to any displaced vertices).
+Each entry include track variables and an associated vertex.
 
   - `primary_vertex_tracks`: this is a variable-length array of
     tracks. Each track contains the following variables:
@@ -135,10 +127,9 @@ to any displaced vertices).
      confused with the "secondary vertex" we get from unstable
      particle decays).
 
-  - `secondary_vertices`: this is a variable-length array of
-    reconstructed vertices. There are usually between 0 and 2 of these
-    in a jet, but there can be more (usually not real ones). The
-    properties of each vertex are:
+  - There are usually between 0 and 2 secondary vertices in a jet, 
+    but there can be more (usually not real ones). Each track has an associated 
+    vertex with the following properties.
    + `mass`: a fun property of special relativity is that it allows us
      to calculate the mass of the decaying particle based on the
      energy and momentum of the outgoing tracks. Some particles don't
@@ -155,13 +146,8 @@ to any displaced vertices).
    + `displacement_significance`: similar to the displacement, but
      this is the displacement divided by the uncertainty in the
      displacement.
-   + `associated_tracks`: variable-length array of tracks associated
-     to this vertex. The tracks are described by the same parameters
-     as used to describe the `primary_vertex_tracks` above. Note that
-     some tracks are associated to multiple vertices. Also, in this
-     case the `weight` is the probability of the track coming from the
-     displaced vertex (not from the "primary vertex" as in the above
-     case).
+   + `n_tracks`: number of tracks associated to this vertex
+   + `energy_fraction`: fraction of jet energy in tracks associated to this vertex
 
 
 #### High level variables ####
