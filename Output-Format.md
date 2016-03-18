@@ -42,7 +42,7 @@ vertex_significance, n_secondary_vertices, n_secondary_vertex_tracks,
 delta_r_vertex, vertex_mass, vertex_energy_fraction
 ```
 
-### Medium Level ###
+### Medium and Low Level ###
 
 The medium-level variables are organized as
 
@@ -54,15 +54,26 @@ where `{primary_track}` and `{secondary_track}` groups are organized
 as
 
 ```
-{{track_variables}, {vertex_variables}}
+{{track_variables}, {track_covariance}, {track_weight}, {vertex_variables}}
 ```
 
 The track variables are given by
 
 ```
-d0, z0, d0_uncertainty, z0_uncertainty, pt, delta_phi_jet,
-delta_eta_jet, weight
+D0, Z0, PHI, THETA, QOVERP
 ```
+
+Track covariance is given by:
+
+```
+D0D0, 
+Z0D0, Z0Z0, 
+PHID0, PHIZ0, PHIPHI, 
+THETAD0, THETAZ0, THETAPHI, THETATHETA,
+QOVERPD0, QOVERPZ0, QOVERPPHI, QOVERPTHETA, QOVERPQOVERP
+```
+
+The `track_weight` is related to how strongly the track is associated the corresponding vertex---a higher value means the track is a better fit to the vertex.
 
 Vertex variables are taken from the vertex that the track is
 associated to, and can therefore be identical for several tracks. The
