@@ -111,10 +111,10 @@ all the flavors of jets.
 
 #### Medium and Low Level Variables ####
 
-Each entry include track variables and an associated vertex.
+Each entry includes a list of tracks, each of which
+include track variables and an associated vertex.
 
-  - `primary_vertex_tracks`: this is a variable-length array of
-    tracks. Each track contains the following variables:
+  - Each track contains the following variables:
    + `d0`: the amount by which the track "misses" the interaction
      point, in the transverse to beam axis direction. We're interested
      in this quantity because tracks that miss the interaction point
