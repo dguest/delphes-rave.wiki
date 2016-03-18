@@ -81,7 +81,7 @@ variables are as follows:
 
 ```
 mass, displacement, delta_eta_jet, delta_phi_jet,
-displacement_significance
+displacement_significance, n_tracks, energy_fraction
 ```
 
 In the case of primary vertex tracks, the `mass` is calculated only using
@@ -128,12 +128,8 @@ to any displaced vertices).
      in this quantity because tracks that miss the interaction point
      are more likely to come from a displaced vertex.
    + `z0`: same as d0, but along the beam axis.
-   + `d0_uncertainty`: uncertainty in d0
-   + `z0_uncertainty`: same, for z0
-   + `pt`: track momentum transverse to the beam axis
-   + `delta_eta_jet`: separation between the jet and the track, in the
-     "eta" coordinate.
-   + `delta_phi_jet`: same, for the "phi" coordinate.
+   + `phi`: azimuthal angle around the beam axis (relative to jet axis) for particle momentum
+   + `theta`: angle with respect to the beam axis (relative to the jet axis) for particle momentum
    + `weight`: roughly the probability that a track is associated to
      the "primary vertex" (the one at the interaction point, not to be
      confused with the "secondary vertex" we get from unstable
