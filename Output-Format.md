@@ -12,7 +12,7 @@ jet_pt, jet_eta, flavor, <14 comma separated discriminants>,
 [{secondary_track}, {secondary_track}, ...]
 ```
 
-The first three are of general interest, the `<14 comma separated
+The first three are important for all tagging applications, the `<14 comma separated
 discriminants>` are "high-level" variables, and the following
 (variable length) lists are "medium-level" variables.
 
